@@ -18,7 +18,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/maxzysparks/Anti-phishing-plugin.git"
+    "url": "git+https://github.com/maxzysparks/Anti-phishing-extension.git"
   },
   "keywords": [
     "phishing",
@@ -28,12 +28,12 @@
     "outlook",
     "chrome-extension"
   ],
-  "author": "",
+  "author": "Maxwell Onyeka",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/maxzysparks/Anti-phishing-plugin/issues"
+    "url": "https://github.com/maxzysparks/Anti-phishing-extension/issues"
   },
-  "homepage": "https://github.com/maxzysparks/Anti-phishing-plugin#readme",
+  "homepage": "https://github.com/maxzysparks/Anti-phishing-extension#readme",
   "devDependencies": {
     "@babel/core": "^7.28.5",
     "@babel/plugin-transform-runtime": "^7.28.5",
