@@ -1,4 +1,12 @@
 /**
+ * NOTE: This module is currently a SIMULATION / STUB.
+ * It does not implement production-grade versions of the claimed technology
+ * (quantum-resistant crypto, real P2P/IPFS, true GNN, robust biometrics, etc.).
+ * Core detection relies on PhishTank + heuristics + a feedback-trained TensorFlow.js model.
+ * See README.md for accurate capabilities.
+ */
+
+/**
  * Graph Neural Network for Threat Propagation
  * Models how threats spread through networks
  * Predicts cascade effects and propagation patterns

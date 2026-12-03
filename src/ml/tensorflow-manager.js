@@ -4,6 +4,7 @@
  */
 
 import * as tf from '@tensorflow/tfjs';
+import { extractURLFeatures } from './feature-extractor.js';
 
 // CRITICAL FIX #14: Suppress TensorFlow warnings
 // Suppress console warnings from TensorFlow (orthogonal initializer warnings)
@@ -126,7 +127,7 @@ export class TensorFlowManager {
         layers: [
           // Input layer: 20 features
           tf.layers.dense({
-            inputShape: [20],
+            inputShape: [32],
             units: 64,
             activation: 'relu',
             kernelInitializer: 'heNormal'
@@ -178,54 +179,19 @@ export class TensorFlowManager {
    */
   extractMLFeatures(urlAnalysis) {
     try {
-      const features = urlAnalysis.features || {};
-      
-      // Normalize features to 0-1 range for neural network
-      return [
-        // URL structure (normalized)
-        Math.min(features.urlLength / 200, 1),
-        Math.min(features.domainLength / 50, 1),
-        Math.min(features.pathLength / 100, 1),
-        Math.min(features.paramCount / 10, 1),
-        
-        // Character analysis (normalized)
-        Math.min(features.digitCount / 20, 1),
-        Math.min(features.specialCharCount / 30, 1),
-        Math.min(features.uppercaseCount / 20, 1),
-        
-        // Domain features (binary)
-        Math.min(features.subdomainCount / 5, 1),
-        features.hasDash ? 1 : 0,
-        features.hasUnderscore ? 1 : 0,
-        
-        // Critical flags (binary)
-        features.hasIP ? 1 : 0,
-        features.hasPort ? 1 : 0,
-        features.hasAtSymbol ? 1 : 0,
-        features.isHTTPS ? 1 : 0,
-        
-        // TLD analysis
-        features.isCommonTLD ? 1 : 0,
-        
-        // Entropy (normalized)
-        Math.min(features.entropy / 6, 1),
-        
-        // Suspicious keywords (normalized)
-        Math.min(features.suspiciousKeywords / 5, 1),
-        
-        // Additional computed features
-        urlAnalysis.baseScore ? Math.min(urlAnalysis.baseScore / 30, 1) : 0,
-        urlAnalysis.patternScore ? Math.min(urlAnalysis.patternScore / 20, 1) : 0,
-        urlAnalysis.contextScore ? Math.min(urlAnalysis.contextScore / 10, 1) : 0
-      ];
+      const url = urlAnalysis.url || '';
+      const context = urlAnalysis.context || '';
+      // Use enhanced 32-feature extractor
+      const features = extractURLFeatures(url, context);
+      // Ensure exactly 32
+      while (features.length < 32) features.push(0);
+      return features.slice(0, 32);
     } catch (error) {
       console.error('[TF] Feature extraction error:', error);
-      return new Array(20).fill(0); // Return zero vector on error
+      return new Array(32).fill(0);
     }
   }
 
-  /**
-   * Predict phishing probability using the model
    * CRITICAL FIX #1: Enhanced error handling with fallback
    */
   async predict(urlAnalysis) {
